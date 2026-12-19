@@ -47,3 +47,6 @@ jobs:
 
       - name: End-to-end matrix
         run: npm run test:e2e
+
+      - name: Clean tarball install smoke test
+        run: npm run verify:pack

@@ -4,7 +4,7 @@
   "display_name": "Local Filesystem MCP Server",
   "version": "1.0.0",
   "description": "Cross-platform sandboxed local filesystem, shell, process, and system MCP server",
-  "long_description": "Exposes 38 sandboxed local filesystem, search, archive, system, shell, and background process tools plus MCP resources and prompts across macOS, Linux, WSL, and Windows.",
+  "long_description": "Exposes 45 sandboxed local filesystem, search, archive, git, SQLite, local network, system, shell, and background process tools plus MCP resources and prompts across macOS, Linux, WSL, and Windows.",
   "server": {
     "type": "node",
     "entry_point": "dist/index.js",
