@@ -1,0 +1,1295 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`unified tool contract > exposes identical tool names, descriptions and schemas on every platform 1`] = `
+[
+  {
+    "description": "Append content to the end of an existing file, or create a new file if it does not exist.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "description": "Content to append",
+          "type": "string",
+        },
+        "path": {
+          "description": "Absolute file path",
+          "type": "string",
+        },
+      },
+      "required": [
+        "path",
+        "content",
+      ],
+      "type": "object",
+    },
+    "name": "append_to_file",
+  },
+  {
+    "description": "Apply a unified diff patch across one or more files transactionally. Validates every path, sandbox rule, and hunk in memory before writing; rolls back all changes if any write fails. Supports dry_run=true for preflight checks.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "cwd": {
+          "description": "Base directory for relative paths in the patch (defaults to first allowed root)",
+          "type": "string",
+        },
+        "dry_run": {
+          "default": false,
+          "description": "Validate and preview affected files without writing to disk",
+          "type": "boolean",
+        },
+        "patch": {
+          "description": "Unified diff patch text (standard \`diff -u\` / \`git diff\` format)",
+          "type": "string",
+        },
+      },
+      "required": [
+        "patch",
+      ],
+      "type": "object",
+    },
+    "name": "apply_patch",
+  },
+  {
+    "description": "Change file or directory permissions using octal notation (e.g. "755", "644"). On Windows only the read-only attribute is affected (owner write bit); the response reports the effective mode.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "description": "Permission mode in octal (e.g. "755", "0644")",
+          "pattern": "^[0-7]{3,4}$",
+          "type": "string",
+        },
+        "path": {
+          "description": "Absolute path of file/directory",
+          "type": "string",
+        },
+      },
+      "required": [
+        "path",
+        "mode",
+      ],
+      "type": "object",
+    },
+    "name": "chmod",
+  },
+  {
+    "description": "Copy a file or directory to a new location. Directories are copied recursively.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "destination": {
+          "description": "Absolute path of destination",
+          "type": "string",
+        },
+        "overwrite": {
+          "default": false,
+          "description": "Overwrite destination if it already exists",
+          "type": "boolean",
+        },
+        "source": {
+          "description": "Absolute path of source file/directory",
+          "type": "string",
+        },
+      },
+      "required": [
+        "source",
+        "destination",
+      ],
+      "type": "object",
+    },
+    "name": "copy",
+  },
+  {
+    "description": "Create a zip or tar.gz archive from a file or directory. An existing output file is replaced.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "default": "zip",
+          "description": "Archive format",
+          "enum": [
+            "zip",
+            "tar.gz",
+          ],
+          "type": "string",
+        },
+        "output": {
+          "description": "Absolute path for the output archive file (e.g. /tmp/backup.zip)",
+          "type": "string",
+        },
+        "source": {
+          "description": "Absolute path of file/directory to archive",
+          "type": "string",
+        },
+      },
+      "required": [
+        "source",
+        "output",
+      ],
+      "type": "object",
+    },
+    "name": "create_archive",
+  },
+  {
+    "description": "Create a directory (and any missing parent directories). Like mkdir -p.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "Absolute path of directory to create",
+          "type": "string",
+        },
+      },
+      "required": [
+        "path",
+      ],
+      "type": "object",
+    },
+    "name": "create_directory",
+  },
+  {
+    "description": "Create a symbolic link pointing to a target path. On Windows, directory links fall back to junctions and file links may require Developer Mode (PRIVILEGE_REQUIRED error otherwise).",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "link_path": {
+          "description": "Absolute path where the symlink will be created",
+          "type": "string",
+        },
+        "target": {
+          "description": "Absolute path that the symlink should point to",
+          "type": "string",
+        },
+      },
+      "required": [
+        "target",
+        "link_path",
+      ],
+      "type": "object",
+    },
+    "name": "create_symlink",
+  },
+  {
+    "description": "Delete a file or directory. Directories are deleted recursively. This operation is IRREVERSIBLE.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "Absolute path of file/directory to delete",
+          "type": "string",
+        },
+        "recursive": {
+          "default": false,
+          "description": "Required for deleting non-empty directories. Set to true to confirm recursive deletion.",
+          "type": "boolean",
+        },
+      },
+      "required": [
+        "path",
+      ],
+      "type": "object",
+    },
+    "name": "delete",
+  },
+  {
+    "description": "Compare two files and show the differences (unified diff format).",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "context_lines": {
+          "default": 3,
+          "description": "Number of context lines around each difference",
+          "maximum": 10,
+          "minimum": 0,
+          "type": "integer",
+        },
+        "file_a": {
+          "description": "Absolute path of the first file",
+          "type": "string",
+        },
+        "file_b": {
+          "description": "Absolute path of the second file",
+          "type": "string",
+        },
+      },
+      "required": [
+        "file_a",
+        "file_b",
+      ],
+      "type": "object",
+    },
+    "name": "diff_files",
+  },
+  {
+    "description": "Get a recursive tree view of a directory structure. Returns a nested JSON tree with file names, types, and sizes.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "max_depth": {
+          "default": 3,
+          "description": "Maximum recursion depth (1-10, default 3)",
+          "maximum": 10,
+          "minimum": 1,
+          "type": "integer",
+        },
+        "path": {
+          "description": "Absolute path to the root directory",
+          "type": "string",
+        },
+        "show_hidden": {
+          "default": false,
+          "description": "Include hidden files/directories",
+          "type": "boolean",
+        },
+      },
+      "required": [
+        "path",
+      ],
+      "type": "object",
+    },
+    "name": "directory_tree",
+  },
+  {
+    "description": "Get disk space usage for a path: filesystem totals plus the size of the file/directory (like \`df\` and \`du\`).",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "Absolute path to check disk usage for",
+          "type": "string",
+        },
+      },
+      "required": [
+        "path",
+      ],
+      "type": "object",
+    },
+    "name": "disk_usage",
+  },
+  {
+    "description": "Check if a file or directory exists and return its type.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "Absolute path to check",
+          "type": "string",
+        },
+      },
+      "required": [
+        "path",
+      ],
+      "type": "object",
+    },
+    "name": "exists",
+  },
+  {
+    "description": "Extract a zip or tar.gz archive to a destination directory.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "archive": {
+          "description": "Absolute path of the archive file",
+          "type": "string",
+        },
+        "destination": {
+          "description": "Absolute path of directory to extract into",
+          "type": "string",
+        },
+      },
+      "required": [
+        "archive",
+        "destination",
+      ],
+      "type": "object",
+    },
+    "name": "extract_archive",
+  },
+  {
+    "description": "Calculate a checksum/hash of a file (MD5 or SHA-256).",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "default": "sha256",
+          "description": "Hash algorithm",
+          "enum": [
+            "md5",
+            "sha256",
+          ],
+          "type": "string",
+        },
+        "path": {
+          "description": "Absolute path of the file",
+          "type": "string",
+        },
+      },
+      "required": [
+        "path",
+      ],
+      "type": "object",
+    },
+    "name": "file_checksum",
+  },
+  {
+    "description": "Get detailed metadata about a file or directory: size, permissions, type, timestamps, MIME type, and line count.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "Absolute path to inspect",
+          "type": "string",
+        },
+      },
+      "required": [
+        "path",
+      ],
+      "type": "object",
+    },
+    "name": "file_info",
+  },
+  {
+    "description": "Search for files by name pattern (glob-like). Recursively walks the directory tree with a bounded visit budget, pruning heavy build/vendor dirs (node_modules, target, dist, build, venv, __pycache__) unless include_ignored=true.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "directory": {
+          "description": "Absolute path of directory to search in",
+          "type": "string",
+        },
+        "include_ignored": {
+          "default": false,
+          "description": "Also descend into normally ignored build/vendor directories (node_modules, target, dist, build, etc.)",
+          "type": "boolean",
+        },
+        "max_depth": {
+          "default": 10,
+          "description": "Maximum recursion depth",
+          "maximum": 20,
+          "minimum": 1,
+          "type": "integer",
+        },
+        "max_results": {
+          "default": 100,
+          "description": "Maximum number of results",
+          "maximum": 500,
+          "minimum": 1,
+          "type": "integer",
+        },
+        "max_visited": {
+          "default": 25000,
+          "description": "Safety cap on total directory entries visited before stopping (default 25000)",
+          "maximum": 100000,
+          "minimum": 100,
+          "type": "integer",
+        },
+        "pattern": {
+          "description": "File name pattern to match (e.g. "*.ts", "test_*", "*.{js,ts}")",
+          "type": "string",
+        },
+        "type": {
+          "default": "all",
+          "description": "Filter by entry type",
+          "enum": [
+            "all",
+            "file",
+            "directory",
+          ],
+          "type": "string",
+        },
+      },
+      "required": [
+        "directory",
+        "pattern",
+      ],
+      "type": "object",
+    },
+    "name": "find_files",
+  },
+  {
+    "description": "Read an environment variable from the server process (names are case-insensitive on Windows).",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Name of the environment variable",
+          "type": "string",
+        },
+      },
+      "required": [
+        "name",
+      ],
+      "type": "object",
+    },
+    "name": "get_env_var",
+  },
+  {
+    "description": "Describe the environment this server runs on: platform kind (macos | linux | wsl | windows), OS/distro version, architecture, path conventions, default shell, available shells and archive tools, permission model, allowed roots and server settings. Call this first when OS-specific behaviour matters (paths, shell syntax).",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {},
+      "type": "object",
+    },
+    "name": "get_platform_info",
+  },
+  {
+    "description": "Read-only Git inspector returning compact structured status, diff, log, tags, show (commit details + patch), or blame (line-level authorship) for a repository inside allowed roots. Works in --read-only mode.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "description": "Relative or absolute file path within the repo (required for op="blame"; optional for diff/log/show)",
+          "type": "string",
+        },
+        "limit": {
+          "default": 20,
+          "description": "Maximum entries to return for log/tags/blame (default 20)",
+          "maximum": 500,
+          "minimum": 1,
+          "type": "integer",
+        },
+        "line_end": {
+          "description": "For op="blame": end line number (1-indexed, inclusive)",
+          "minimum": 1,
+          "type": "integer",
+        },
+        "line_start": {
+          "description": "For op="blame": start line number (1-indexed, inclusive)",
+          "minimum": 1,
+          "type": "integer",
+        },
+        "op": {
+          "description": "Read-only Git operation to perform",
+          "enum": [
+            "status",
+            "diff",
+            "log",
+            "tags",
+            "show",
+            "blame",
+          ],
+          "type": "string",
+        },
+        "path": {
+          "description": "Absolute path to a directory inside a Git repository",
+          "type": "string",
+        },
+        "ref": {
+          "description": "Optional commit/branch/range ref (for diff/log/show/blame; defaults to HEAD for show)",
+          "type": "string",
+        },
+        "staged": {
+          "default": false,
+          "description": "For op="diff": inspect staged changes (--cached)",
+          "type": "boolean",
+        },
+      },
+      "required": [
+        "path",
+        "op",
+      ],
+      "type": "object",
+    },
+    "name": "git",
+  },
+  {
+    "description": "Search for text or regex patterns in file contents within a directory (linear-time RE2 regex). Bounded by visit/file budgets and prunes heavy build/vendor dirs unless include_ignored=true.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "case_sensitive": {
+          "default": true,
+          "description": "Case-sensitive search",
+          "type": "boolean",
+        },
+        "context_lines": {
+          "default": 0,
+          "description": "Number of context lines before/after each match",
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer",
+        },
+        "directory": {
+          "description": "Absolute path of directory to search in",
+          "type": "string",
+        },
+        "file_pattern": {
+          "description": "Only search files matching this name pattern (e.g. "*.ts")",
+          "type": "string",
+        },
+        "include_ignored": {
+          "default": false,
+          "description": "Also search normally ignored build/vendor directories (node_modules, target, dist, build, etc.)",
+          "type": "boolean",
+        },
+        "is_regex": {
+          "default": false,
+          "description": "Treat pattern as regex",
+          "type": "boolean",
+        },
+        "max_depth": {
+          "default": 10,
+          "description": "Maximum recursion depth",
+          "maximum": 20,
+          "minimum": 1,
+          "type": "integer",
+        },
+        "max_results": {
+          "default": 100,
+          "description": "Maximum number of matching lines to return",
+          "maximum": 500,
+          "minimum": 1,
+          "type": "integer",
+        },
+        "max_visited_files": {
+          "default": 5000,
+          "description": "Safety cap on total files read before stopping (default 5000)",
+          "maximum": 50000,
+          "minimum": 50,
+          "type": "integer",
+        },
+        "pattern": {
+          "description": "Text or regex pattern to search for in file contents",
+          "type": "string",
+        },
+      },
+      "required": [
+        "directory",
+        "pattern",
+      ],
+      "type": "object",
+    },
+    "name": "grep",
+  },
+  {
+    "description": "Read the first N lines of a file (like the \`head\` command).",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "lines": {
+          "default": 20,
+          "description": "Number of lines to read from the beginning (default 20)",
+          "maximum": 1000,
+          "minimum": 1,
+          "type": "integer",
+        },
+        "path": {
+          "description": "Absolute file path",
+          "type": "string",
+        },
+      },
+      "required": [
+        "path",
+      ],
+      "type": "object",
+    },
+    "name": "head_file",
+  },
+  {
+    "description": "Insert content at a specific line number in a file. Existing content is shifted down.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "description": "Content to insert",
+          "type": "string",
+        },
+        "line_number": {
+          "description": "Line number to insert at (1-indexed). Content at this line and below is shifted down.",
+          "minimum": 1,
+          "type": "integer",
+        },
+        "path": {
+          "description": "Absolute file path",
+          "type": "string",
+        },
+      },
+      "required": [
+        "path",
+        "line_number",
+        "content",
+      ],
+      "type": "object",
+    },
+    "name": "insert_lines",
+  },
+  {
+    "description": "Send input to stdin of a running process started by start_process and return new output.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "appendNewline": {
+          "default": true,
+          "description": "Append a trailing newline (default true)",
+          "type": "boolean",
+        },
+        "closeStdin": {
+          "default": false,
+          "description": "Close stdin (EOF) after writing input",
+          "type": "boolean",
+        },
+        "input": {
+          "description": "Text to write to stdin",
+          "type": "string",
+        },
+        "sessionId": {
+          "description": "Session ID returned by start_process (e.g. proc_1)",
+          "type": "string",
+        },
+        "waitMs": {
+          "default": 500,
+          "description": "Time in ms to wait for response output (default 500)",
+          "maximum": 30000,
+          "minimum": 0,
+          "type": "integer",
+        },
+      },
+      "required": [
+        "sessionId",
+        "input",
+      ],
+      "type": "object",
+    },
+    "name": "interact_with_process",
+  },
+  {
+    "description": "Terminate the process(es) listening on a local TCP port. Refuses to terminate this MCP server itself or its own HTTP port.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "force": {
+          "default": false,
+          "description": "Force kill (SIGKILL / taskkill /F) instead of graceful terminate",
+          "type": "boolean",
+        },
+        "port": {
+          "description": "TCP port number whose listening process should be stopped",
+          "maximum": 65535,
+          "minimum": 1,
+          "type": "integer",
+        },
+      },
+      "required": [
+        "port",
+      ],
+      "type": "object",
+    },
+    "name": "kill_port",
+  },
+  {
+    "description": "Terminate a running process session (and its entire process tree when force=true).",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "force": {
+          "default": true,
+          "description": "Kill entire process tree forcefully (default true)",
+          "type": "boolean",
+        },
+        "sessionId": {
+          "description": "Session ID returned by start_process",
+          "type": "string",
+        },
+      },
+      "required": [
+        "sessionId",
+      ],
+      "type": "object",
+    },
+    "name": "kill_process",
+  },
+  {
+    "description": "List the contents of a zip or tar.gz archive without extracting it. Returns JSON with the entry paths (forward slashes).",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "archive": {
+          "description": "Absolute path of the archive file",
+          "type": "string",
+        },
+      },
+      "required": [
+        "archive",
+      ],
+      "type": "object",
+    },
+    "name": "list_archive",
+  },
+  {
+    "description": "List files and directories at a given path with details (name, type, size, modified date). Supports filtering by type.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "filter_type": {
+          "default": "all",
+          "description": "Filter by entry type",
+          "enum": [
+            "all",
+            "file",
+            "directory",
+          ],
+          "type": "string",
+        },
+        "path": {
+          "description": "Absolute path to the directory",
+          "type": "string",
+        },
+        "show_hidden": {
+          "default": false,
+          "description": "Include hidden files (starting with .)",
+          "type": "boolean",
+        },
+      },
+      "required": [
+        "path",
+      ],
+      "type": "object",
+    },
+    "name": "list_directory",
+  },
+  {
+    "description": "List active and recently exited process sessions managed by this server.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "includeExited": {
+          "default": true,
+          "description": "Include exited/killed sessions (default true)",
+          "type": "boolean",
+        },
+      },
+      "type": "object",
+    },
+    "name": "list_processes",
+  },
+  {
+    "description": "Send an HTTP(S) request to a local dev server or private LAN service. SSRF-guarded: blocks public internet hosts, cloud metadata/link-local IPs, and this MCP server own port, re-checking every redirect hop.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "description": "Optional request body (for POST/PUT/PATCH/DELETE)",
+          "type": "string",
+        },
+        "headers": {
+          "additionalProperties": {
+            "type": "string",
+          },
+          "description": "Optional request headers",
+          "type": "object",
+        },
+        "max_bytes": {
+          "default": 131072,
+          "description": "Maximum response body bytes to read (default 131072)",
+          "maximum": 524288,
+          "minimum": 1024,
+          "type": "integer",
+        },
+        "method": {
+          "default": "GET",
+          "description": "HTTP method",
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE",
+            "HEAD",
+            "OPTIONS",
+          ],
+          "type": "string",
+        },
+        "timeout_ms": {
+          "default": 10000,
+          "description": "Request timeout in ms (default 10000)",
+          "maximum": 30000,
+          "minimum": 1000,
+          "type": "integer",
+        },
+        "url": {
+          "description": "Target http:// or https:// URL on localhost or private LAN",
+          "type": "string",
+        },
+      },
+      "required": [
+        "url",
+      ],
+      "type": "object",
+    },
+    "name": "local_fetch",
+  },
+  {
+    "description": "Move or rename a file or directory.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "destination": {
+          "description": "Absolute path of destination",
+          "type": "string",
+        },
+        "source": {
+          "description": "Absolute path of source",
+          "type": "string",
+        },
+      },
+      "required": [
+        "source",
+        "destination",
+      ],
+      "type": "object",
+    },
+    "name": "move",
+  },
+  {
+    "description": "Find and replace text in a file. Supports plain text or regex matching. Can replace all occurrences or just the first one.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "is_regex": {
+          "default": false,
+          "description": "Treat search as a regex pattern",
+          "type": "boolean",
+        },
+        "path": {
+          "description": "Absolute file path to patch",
+          "type": "string",
+        },
+        "replace": {
+          "description": "Replacement text",
+          "type": "string",
+        },
+        "replace_all": {
+          "default": true,
+          "description": "Replace all occurrences (default true)",
+          "type": "boolean",
+        },
+        "search": {
+          "description": "Text or regex pattern to find",
+          "type": "string",
+        },
+      },
+      "required": [
+        "path",
+        "search",
+        "replace",
+      ],
+      "type": "object",
+    },
+    "name": "patch_file",
+  },
+  {
+    "description": "List listening TCP ports on this host with PID, bind address, and command name when available. Optionally filter to a single port number.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "port": {
+          "description": "Optional TCP port number to filter by",
+          "maximum": 65535,
+          "minimum": 1,
+          "type": "integer",
+        },
+      },
+      "type": "object",
+    },
+    "name": "port_status",
+  },
+  {
+    "description": "Read the text content of a file. Supports reading the entire file or a specific line range. For large files, use line_start/line_end to read a portion.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "encoding": {
+          "default": "utf-8",
+          "description": "File encoding",
+          "enum": [
+            "utf-8",
+            "ascii",
+            "base64",
+            "hex",
+            "latin1",
+          ],
+          "type": "string",
+        },
+        "line_end": {
+          "description": "End line number (1-indexed, inclusive)",
+          "minimum": 1,
+          "type": "integer",
+        },
+        "line_start": {
+          "description": "Start line number (1-indexed, inclusive)",
+          "minimum": 1,
+          "type": "integer",
+        },
+        "path": {
+          "description": "Absolute file path to read",
+          "type": "string",
+        },
+      },
+      "required": [
+        "path",
+      ],
+      "type": "object",
+    },
+    "name": "read_file",
+  },
+  {
+    "description": "Read a PNG, JPEG, GIF or WebP file (max 5 MB) and return an image the model can see. The format is detected from the file contents.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "Absolute path of the image file",
+          "type": "string",
+        },
+      },
+      "required": [
+        "path",
+      ],
+      "type": "object",
+    },
+    "name": "read_image",
+  },
+  {
+    "description": "Read the content of multiple files at once. Returns a map of file path to content (or error).",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "paths": {
+          "description": "Array of absolute file paths to read (max 20)",
+          "items": {
+            "type": "string",
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "type": "array",
+        },
+      },
+      "required": [
+        "paths",
+      ],
+      "type": "object",
+    },
+    "name": "read_multiple_files",
+  },
+  {
+    "description": "Read output from a running or recently exited process session. Omit offset to read unread output since the last read, or pass offset/length for paginated inspection.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "length": {
+          "default": 32768,
+          "description": "Maximum characters to return (default 32768)",
+          "maximum": 262144,
+          "minimum": 1,
+          "type": "integer",
+        },
+        "offset": {
+          "description": "Character offset to read from (omit for unread output)",
+          "minimum": 0,
+          "type": "integer",
+        },
+        "sessionId": {
+          "description": "Session ID returned by start_process",
+          "type": "string",
+        },
+        "waitMs": {
+          "default": 0,
+          "description": "Optional wait in ms if no new output is available yet (default 0)",
+          "maximum": 30000,
+          "minimum": 0,
+          "type": "integer",
+        },
+      },
+      "required": [
+        "sessionId",
+      ],
+      "type": "object",
+    },
+    "name": "read_process_output",
+  },
+  {
+    "description": "Read the target path of a symbolic link.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "Absolute path of the symbolic link",
+          "type": "string",
+        },
+      },
+      "required": [
+        "path",
+      ],
+      "type": "object",
+    },
+    "name": "read_symlink",
+  },
+  {
+    "description": "Replace a range of lines in a file with new content.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "description": "Replacement content",
+          "type": "string",
+        },
+        "end_line": {
+          "description": "Last line to replace (1-indexed, inclusive)",
+          "minimum": 1,
+          "type": "integer",
+        },
+        "path": {
+          "description": "Absolute file path",
+          "type": "string",
+        },
+        "start_line": {
+          "description": "First line to replace (1-indexed, inclusive)",
+          "minimum": 1,
+          "type": "integer",
+        },
+      },
+      "required": [
+        "path",
+        "start_line",
+        "end_line",
+        "content",
+      ],
+      "type": "object",
+    },
+    "name": "replace_lines",
+  },
+  {
+    "description": "Execute a shell command on the server host and return stdout/stderr. The default shell is bash on macOS/Linux/WSL and PowerShell on Windows (see get_platform_info); pick another with \`shell\`. Shells not available on the host fail with UNSUPPORTED_ON_PLATFORM or DEPENDENCY_MISSING. Commands run with the server process privileges and have a configurable timeout (default 30s). Returns a DISABLED error if the server was started with shell execution off.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "command": {
+          "description": "Command line to execute in the selected shell",
+          "type": "string",
+        },
+        "cwd": {
+          "description": "Working directory (defaults to the home directory)",
+          "type": "string",
+        },
+        "shell": {
+          "default": "default",
+          "description": "Shell to use: 'default' (bash on macOS/Linux/WSL, powershell on Windows), bash, sh, zsh, powershell, pwsh, cmd",
+          "enum": [
+            "default",
+            "bash",
+            "sh",
+            "zsh",
+            "powershell",
+            "pwsh",
+            "cmd",
+          ],
+          "type": "string",
+        },
+        "timeout": {
+          "description": "Timeout in ms (default 30000, max 120000)",
+          "maximum": 120000,
+          "minimum": 1000,
+          "type": "integer",
+        },
+      },
+      "required": [
+        "command",
+      ],
+      "type": "object",
+    },
+    "name": "run_command",
+  },
+  {
+    "description": "Execute a single read-only SQL query (SELECT, WITH, EXPLAIN, PRAGMA read, VALUES) against a local SQLite database file (capped at max_rows, default 100).",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "max_rows": {
+          "default": 100,
+          "description": "Maximum rows to return (default 100, max 500)",
+          "maximum": 500,
+          "minimum": 1,
+          "type": "integer",
+        },
+        "path": {
+          "description": "Absolute path to the SQLite database file",
+          "type": "string",
+        },
+        "sql": {
+          "description": "Read-only SQL statement (SELECT, WITH, EXPLAIN, PRAGMA, or VALUES)",
+          "type": "string",
+        },
+      },
+      "required": [
+        "path",
+        "sql",
+      ],
+      "type": "object",
+    },
+    "name": "sqlite_query",
+  },
+  {
+    "description": "Inspect the schema (tables, columns, views, indexes, triggers) of a local SQLite database file opened strictly read-only.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "Absolute path to the SQLite database file",
+          "type": "string",
+        },
+      },
+      "required": [
+        "path",
+      ],
+      "type": "object",
+    },
+    "name": "sqlite_schema",
+  },
+  {
+    "description": "Start a background or interactive process (e.g. dev server, REPL, long-running build) and return a sessionId with initial output. Use interact_with_process to send stdin, read_process_output to stream/paginate output, and kill_process to terminate the process tree. Returns DISABLED if shell execution is off.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "command": {
+          "description": "Command line to start",
+          "type": "string",
+        },
+        "cwd": {
+          "description": "Working directory (defaults to the first allowed root)",
+          "type": "string",
+        },
+        "shell": {
+          "default": "default",
+          "description": "Shell to use: 'default', bash, sh, zsh, powershell, pwsh, cmd",
+          "enum": [
+            "default",
+            "bash",
+            "sh",
+            "zsh",
+            "powershell",
+            "pwsh",
+            "cmd",
+          ],
+          "type": "string",
+        },
+        "waitMs": {
+          "default": 1000,
+          "description": "Time in ms to wait for initial output or fast exit before returning (default 1000)",
+          "maximum": 30000,
+          "minimum": 0,
+          "type": "integer",
+        },
+      },
+      "required": [
+        "command",
+      ],
+      "type": "object",
+    },
+    "name": "start_process",
+  },
+  {
+    "description": "Get system information: OS, hostname, architecture, CPU, memory, user, home directory. See get_platform_info for platform kind (macos/linux/wsl/windows) and capabilities.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {},
+      "type": "object",
+    },
+    "name": "system_info",
+  },
+  {
+    "description": "Read the last N lines of a file (like the \`tail\` command).",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "lines": {
+          "default": 20,
+          "description": "Number of lines to read from the end (default 20)",
+          "maximum": 1000,
+          "minimum": 1,
+          "type": "integer",
+        },
+        "path": {
+          "description": "Absolute file path",
+          "type": "string",
+        },
+      },
+      "required": [
+        "path",
+      ],
+      "type": "object",
+    },
+    "name": "tail_file",
+  },
+  {
+    "description": "Create a new file or overwrite an existing file with the given content. Parent directories are created automatically.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "description": "Content to write to the file",
+          "type": "string",
+        },
+        "create_parents": {
+          "default": true,
+          "description": "Create parent directories if they do not exist",
+          "type": "boolean",
+        },
+        "path": {
+          "description": "Absolute file path to write",
+          "type": "string",
+        },
+      },
+      "required": [
+        "path",
+        "content",
+      ],
+      "type": "object",
+    },
+    "name": "write_file",
+  },
+]
+`;

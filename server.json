@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.local-mcp-server/local-mcp-server",
+  "title": "Local Filesystem MCP Server",
+  "description": "Cross-platform (macOS, Linux, WSL, Windows) sandboxed local filesystem, shell, process, and system MCP server over stdio or Streamable HTTP/SSE.",
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "local-mcp-server",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+services:
+  local-mcp-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:8123:8123"
+    volumes:
+      - ./workspace:/workspace
+    environment:
+      MCP_TRANSPORT: http
+      MCP_HOST: 0.0.0.0
+      PORT: 8123
+      MCP_ALLOWED_ROOTS: /workspace
+      # Required when binding to 0.0.0.0 (fail-closed). Generate a 32-byte random hex key.
+      MCP_API_KEY: "${MCP_API_KEY:?Set MCP_API_KEY before starting Docker}"
+      # Add external hostnames if behind a reverse proxy/tunnel (e.g. mcp.example.com)
+      MCP_ALLOWED_HOSTS: "${MCP_ALLOWED_HOSTS:-}"
+      MCP_ENABLE_SHELL: "${MCP_ENABLE_SHELL:-false}"
+      MCP_READ_ONLY: "${MCP_READ_ONLY:-false}"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8123/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

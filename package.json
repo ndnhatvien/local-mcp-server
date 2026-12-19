@@ -1,0 +1,75 @@
+{
+  "name": "local-mcp-server",
+  "version": "1.0.0",
+  "description": "Cross-platform (macOS, Linux, WSL, Windows) local filesystem, shell and system MCP server over stdio or Streamable HTTP/SSE",
+  "type": "module",
+  "main": "./dist/server.js",
+  "types": "./dist/server.d.ts",
+  "bin": {
+    "local-mcp-server": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map",
+    "README.md",
+    "README-VI.md",
+    "docs/INSTALL.md",
+    "docs/MCP-SUPERASSISTANT-G.md",
+    ".env.example"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "filesystem",
+    "stdio",
+    "streamable-http",
+    "wsl",
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "scripts": {
+    "prebuild": "node scripts/build-utils.mjs clean",
+    "build": "tsc",
+    "postbuild": "node scripts/build-utils.mjs postbuild",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsx watch src/index.ts",
+    "dev:stdio": "tsx src/index.ts --transport stdio",
+    "start": "node dist/index.js",
+    "start:http": "node dist/index.js --transport http",
+    "start:stdio": "node dist/index.js --transport stdio",
+    "start:bg": "node scripts/server-control.mjs start",
+    "stop": "node scripts/server-control.mjs stop",
+    "restart:bg": "node scripts/server-control.mjs restart",
+    "status": "node scripts/server-control.mjs status",
+    "logs": "node scripts/server-control.mjs logs",
+    "pretest": "npm run build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "npm run build && node test/e2e/matrix.mjs",
+    "inspector": "npx @modelcontextprotocol/inspector node dist/index.js --transport stdio",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": {
+    "@adguard/re2-wasm": "^1.2.1",
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "express": "^5.1.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.2.7"
+  }
+}

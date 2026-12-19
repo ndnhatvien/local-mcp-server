@@ -1,0 +1,51 @@
+{
+  "manifest_version": "0.4",
+  "name": "local-mcp-server",
+  "display_name": "Local Filesystem MCP Server",
+  "version": "1.0.0",
+  "description": "Cross-platform sandboxed local filesystem, shell, process, and system MCP server",
+  "long_description": "Exposes 38 sandboxed local filesystem, search, archive, system, shell, and background process tools plus MCP resources and prompts across macOS, Linux, WSL, and Windows.",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/index.js", "--stdio"],
+      "env": {
+        "MCP_ALLOWED_ROOTS": "${user_config.allowed_roots}",
+        "MCP_READ_ONLY": "${user_config.read_only}",
+        "MCP_ENABLE_SHELL": "${user_config.enable_shell}"
+      }
+    }
+  },
+  "user_config": {
+    "allowed_roots": {
+      "type": "string",
+      "title": "Allowed Root Directories",
+      "description": "Comma-separated absolute paths the AI assistant is allowed to access (defaults to home directory if blank).",
+      "required": false
+    },
+    "read_only": {
+      "type": "boolean",
+      "title": "Read-Only Mode",
+      "description": "Expose only read-only inspection tools and block all file writes and shell execution.",
+      "default": false,
+      "required": false
+    },
+    "enable_shell": {
+      "type": "boolean",
+      "title": "Enable Shell Commands",
+      "description": "Allow run_command and interactive process tools (ignored when Read-Only Mode is enabled).",
+      "default": false,
+      "required": false
+    }
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "filesystem",
+    "shell",
+    "local",
+    "cross-platform"
+  ]
+}
