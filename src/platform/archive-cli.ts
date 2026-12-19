@@ -468,7 +468,7 @@ function within(root: string, target: string): boolean {
 
 function extract(entries: Entry[], destination: string): void {
   mkdirSync(destination, { recursive: true });
-  const root = realpathSync(destination);
+  const root = realpathSync.native(destination);
   const links: Entry[] = [];
   for (const e of entries) {
     const segments = safeSegments(e.name);
@@ -481,7 +481,7 @@ function extract(entries: Entry[], destination: string): void {
     const parent = e.type === 'dir' ? target : dirname(target);
     mkdirSync(parent, { recursive: true });
     // Never write through a symlink (pre-existing or created by the archive)
-    if (!within(root, realpathSync(parent))) throw new ArchiveError(`refusing to write through a symlink: ${e.name}`);
+    if (!within(root, realpathSync.native(parent))) throw new ArchiveError(`refusing to write through a symlink: ${e.name}`);
     if (e.type === 'dir') continue;
     writeFileSync(target, e.data);
     if (process.platform !== 'win32' && e.mode) chmodSync(target, e.mode);
