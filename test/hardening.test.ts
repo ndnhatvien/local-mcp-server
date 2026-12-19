@@ -158,6 +158,22 @@ describe('atomic write', () => {
     mkdirSync(subDir, { recursive: true });
     await expect(writeFileAtomic(subDir, 'nope')).rejects.toMatchObject({ code: 'INVALID_ARGUMENT' });
   });
+
+  it('refuses overwriting a read-only file without leaving temporary files behind', async () => {
+    if (typeof process.getuid === 'function' && process.getuid() === 0) return;
+    const roFile = p('atomic-ro.txt');
+    await writeFileAtomic(roFile, 'original');
+    chmodSync(roFile, 0o444);
+    try {
+      await expect(writeFileAtomic(roFile, 'overwritten')).rejects.toMatchObject({
+        code: expect.stringMatching(/^EACCES|EPERM$/),
+      });
+      expect(readFileSync(roFile, 'utf-8')).toBe('original');
+      expect(readdirSync(root).filter((n) => n.includes('.tmp'))).toEqual([]);
+    } finally {
+      chmodSync(roFile, 0o644);
+    }
+  });
 });
 
 describe('output shaping and secret redaction', () => {

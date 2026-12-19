@@ -1,5 +1,6 @@
 import { randomBytes } from 'node:crypto';
-import { chmod, stat, unlink, writeFile, rename } from 'node:fs/promises';
+import { constants } from 'node:fs';
+import { access, chmod, stat, unlink, writeFile, rename } from 'node:fs/promises';
 import { ToolError } from './errors.js';
 
 /**
@@ -30,6 +31,12 @@ export async function writeFileAtomic(filePath: string, content: string | Buffer
   } catch (err) {
     if (err instanceof ToolError) throw err;
   }
+
+  // Enforce existing file write permission before atomic temp+rename swap:
+  // on POSIX, rename() only checks parent-directory writability and would
+  // otherwise silently overwrite read-only (0o444) files; on Windows this also
+  // fails fast with EPERM/EACCES when the read-only attribute is set.
+  await access(filePath, constants.W_OK);
 
   const tempPath = `${filePath}.${randomBytes(16).toString('hex')}.tmp`;
   try {
