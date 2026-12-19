@@ -323,7 +323,7 @@ export function registerNetworkTools(server: McpServer, ctx: ToolContext): void 
     {
       url: z.string().describe('Target http:// or https:// URL on localhost or private LAN'),
       method: z.enum(['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS']).optional().default('GET').describe('HTTP method'),
-      headers: z.record(z.string()).optional().describe('Optional request headers'),
+      headers: z.record(z.string(), z.string()).optional().describe('Optional request headers'),
       body: z.string().optional().describe('Optional request body (for POST/PUT/PATCH/DELETE)'),
       timeout_ms: z.number().int().min(1000).max(30000).optional().default(10000).describe('Request timeout in ms (default 10000)'),
       max_bytes: z.number().int().min(1024).max(524288).optional().default(131072).describe('Maximum response body bytes to read (default 131072)'),

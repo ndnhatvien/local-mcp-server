@@ -6,7 +6,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Append content to the end of an existing file, or create a new file if it does not exist.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "content": {
           "description": "Content to append",
@@ -29,7 +28,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Apply a unified diff patch across one or more files transactionally. Validates every path, sandbox rule, and hunk in memory before writing; rolls back all changes if any write fails. Supports dry_run=true for preflight checks.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "cwd": {
           "description": "Base directory for relative paths in the patch (defaults to first allowed root)",
@@ -56,7 +54,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Change file or directory permissions using octal notation (e.g. "755", "644"). On Windows only the read-only attribute is affected (owner write bit); the response reports the effective mode.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "mode": {
           "description": "Permission mode in octal (e.g. "755", "0644")",
@@ -80,7 +77,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Copy a file or directory to a new location. Directories are copied recursively.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "destination": {
           "description": "Absolute path of destination",
@@ -108,7 +104,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Create a zip or tar.gz archive from a file or directory. An existing output file is replaced.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "format": {
           "default": "zip",
@@ -140,7 +135,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Create a directory (and any missing parent directories). Like mkdir -p.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "path": {
           "description": "Absolute path of directory to create",
@@ -158,7 +152,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Create a symbolic link pointing to a target path. On Windows, directory links fall back to junctions and file links may require Developer Mode (PRIVILEGE_REQUIRED error otherwise).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "link_path": {
           "description": "Absolute path where the symlink will be created",
@@ -181,7 +174,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Delete a file or directory. Directories are deleted recursively. This operation is IRREVERSIBLE.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "path": {
           "description": "Absolute path of file/directory to delete",
@@ -204,7 +196,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Compare two files and show the differences (unified diff format).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "context_lines": {
           "default": 3,
@@ -234,7 +225,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Get a recursive tree view of a directory structure. Returns a nested JSON tree with file names, types, and sizes.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "max_depth": {
           "default": 3,
@@ -264,7 +254,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Get disk space usage for a path: filesystem totals plus the size of the file/directory (like \`df\` and \`du\`).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "path": {
           "description": "Absolute path to check disk usage for",
@@ -282,7 +271,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Check if a file or directory exists and return its type.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "path": {
           "description": "Absolute path to check",
@@ -300,7 +288,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Extract a zip or tar.gz archive to a destination directory.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "archive": {
           "description": "Absolute path of the archive file",
@@ -323,7 +310,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Calculate a checksum/hash of a file (MD5 or SHA-256).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "algorithm": {
           "default": "sha256",
@@ -350,7 +336,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Get detailed metadata about a file or directory: size, permissions, type, timestamps, MIME type, and line count.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "path": {
           "description": "Absolute path to inspect",
@@ -368,7 +353,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Search for files by name pattern (glob-like). Recursively walks the directory tree with a bounded visit budget, pruning heavy build/vendor dirs (node_modules, target, dist, build, venv, __pycache__) unless include_ignored=true.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "directory": {
           "description": "Absolute path of directory to search in",
@@ -427,7 +411,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Read an environment variable from the server process (names are case-insensitive on Windows).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "name": {
           "description": "Name of the environment variable",
@@ -454,7 +437,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Read-only Git inspector returning compact structured status, diff, log, tags, show (commit details + patch), or blame (line-level authorship) for a repository inside allowed roots. Works in --read-only mode.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "file": {
           "description": "Relative or absolute file path within the repo (required for op="blame"; optional for diff/log/show)",
@@ -469,11 +451,13 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
         },
         "line_end": {
           "description": "For op="blame": end line number (1-indexed, inclusive)",
+          "maximum": 9007199254740991,
           "minimum": 1,
           "type": "integer",
         },
         "line_start": {
           "description": "For op="blame": start line number (1-indexed, inclusive)",
+          "maximum": 9007199254740991,
           "minimum": 1,
           "type": "integer",
         },
@@ -515,7 +499,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Search for text or regex patterns in file contents within a directory (linear-time RE2 regex). Bounded by visit/file budgets and prunes heavy build/vendor dirs unless include_ignored=true.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "case_sensitive": {
           "default": true,
@@ -585,7 +568,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Read the first N lines of a file (like the \`head\` command).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "lines": {
           "default": 20,
@@ -610,7 +592,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Insert content at a specific line number in a file. Existing content is shifted down.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "content": {
           "description": "Content to insert",
@@ -618,6 +599,7 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
         },
         "line_number": {
           "description": "Line number to insert at (1-indexed). Content at this line and below is shifted down.",
+          "maximum": 9007199254740991,
           "minimum": 1,
           "type": "integer",
         },
@@ -639,7 +621,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Send input to stdin of a running process started by start_process and return new output.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "appendNewline": {
           "default": true,
@@ -679,7 +660,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Terminate the process(es) listening on a local TCP port. Refuses to terminate this MCP server itself or its own HTTP port.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "force": {
           "default": false,
@@ -704,7 +684,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Terminate a running process session (and its entire process tree when force=true).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "force": {
           "default": true,
@@ -727,7 +706,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "List the contents of a zip or tar.gz archive without extracting it. Returns JSON with the entry paths (forward slashes).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "archive": {
           "description": "Absolute path of the archive file",
@@ -745,7 +723,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "List files and directories at a given path with details (name, type, size, modified date). Supports filtering by type.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "filter_type": {
           "default": "all",
@@ -778,7 +755,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "List active and recently exited process sessions managed by this server.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "includeExited": {
           "default": true,
@@ -794,7 +770,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Send an HTTP(S) request to a local dev server or private LAN service. SSRF-guarded: blocks public internet hosts, cloud metadata/link-local IPs, and this MCP server own port, re-checking every redirect hop.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "body": {
           "description": "Optional request body (for POST/PUT/PATCH/DELETE)",
@@ -805,6 +780,9 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
             "type": "string",
           },
           "description": "Optional request headers",
+          "propertyNames": {
+            "type": "string",
+          },
           "type": "object",
         },
         "max_bytes": {
@@ -851,7 +829,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Move or rename a file or directory.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "destination": {
           "description": "Absolute path of destination",
@@ -874,7 +851,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Find and replace text in a file. Supports plain text or regex matching. Can replace all occurrences or just the first one.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "is_regex": {
           "default": false,
@@ -912,7 +888,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "List listening TCP ports on this host with PID, bind address, and command name when available. Optionally filter to a single port number.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "port": {
           "description": "Optional TCP port number to filter by",
@@ -929,7 +904,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Read the text content of a file. Supports reading the entire file or a specific line range. For large files, use line_start/line_end to read a portion.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "encoding": {
           "default": "utf-8",
@@ -945,11 +919,13 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
         },
         "line_end": {
           "description": "End line number (1-indexed, inclusive)",
+          "maximum": 9007199254740991,
           "minimum": 1,
           "type": "integer",
         },
         "line_start": {
           "description": "Start line number (1-indexed, inclusive)",
+          "maximum": 9007199254740991,
           "minimum": 1,
           "type": "integer",
         },
@@ -969,7 +945,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Read a PNG, JPEG, GIF or WebP file (max 5 MB) and return an image the model can see. The format is detected from the file contents.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "path": {
           "description": "Absolute path of the image file",
@@ -987,7 +962,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Read the content of multiple files at once. Returns a map of file path to content (or error).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "paths": {
           "description": "Array of absolute file paths to read (max 20)",
@@ -1010,7 +984,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Read output from a running or recently exited process session. Omit offset to read unread output since the last read, or pass offset/length for paginated inspection.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "length": {
           "default": 32768,
@@ -1021,6 +994,7 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
         },
         "offset": {
           "description": "Character offset to read from (omit for unread output)",
+          "maximum": 9007199254740991,
           "minimum": 0,
           "type": "integer",
         },
@@ -1047,7 +1021,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Read the target path of a symbolic link.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "path": {
           "description": "Absolute path of the symbolic link",
@@ -1065,7 +1038,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Replace a range of lines in a file with new content.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "content": {
           "description": "Replacement content",
@@ -1073,6 +1045,7 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
         },
         "end_line": {
           "description": "Last line to replace (1-indexed, inclusive)",
+          "maximum": 9007199254740991,
           "minimum": 1,
           "type": "integer",
         },
@@ -1082,6 +1055,7 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
         },
         "start_line": {
           "description": "First line to replace (1-indexed, inclusive)",
+          "maximum": 9007199254740991,
           "minimum": 1,
           "type": "integer",
         },
@@ -1100,7 +1074,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Execute a shell command on the server host and return stdout/stderr. The default shell is bash on macOS/Linux/WSL and PowerShell on Windows (see get_platform_info); pick another with \`shell\`. Shells not available on the host fail with UNSUPPORTED_ON_PLATFORM or DEPENDENCY_MISSING. Commands run with the server process privileges and have a configurable timeout (default 30s). Returns a DISABLED error if the server was started with shell execution off.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "command": {
           "description": "Command line to execute in the selected shell",
@@ -1142,7 +1115,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Execute a single read-only SQL query (SELECT, WITH, EXPLAIN, PRAGMA read, VALUES) against a local SQLite database file (capped at max_rows, default 100).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "max_rows": {
           "default": 100,
@@ -1172,7 +1144,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Inspect the schema (tables, columns, views, indexes, triggers) of a local SQLite database file opened strictly read-only.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "path": {
           "description": "Absolute path to the SQLite database file",
@@ -1190,7 +1161,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Start a background or interactive process (e.g. dev server, REPL, long-running build) and return a sessionId with initial output. Use interact_with_process to send stdin, read_process_output to stream/paginate output, and kill_process to terminate the process tree. Returns DISABLED if shell execution is off.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "command": {
           "description": "Command line to start",
@@ -1242,7 +1212,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Read the last N lines of a file (like the \`tail\` command).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "lines": {
           "default": 20,
@@ -1267,7 +1236,6 @@ exports[`unified tool contract > exposes identical tool names, descriptions and 
     "description": "Create a new file or overwrite an existing file with the given content. Parent directories are created automatically.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": false,
       "properties": {
         "content": {
           "description": "Content to write to the file",
