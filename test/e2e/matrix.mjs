@@ -1188,7 +1188,7 @@ function defineCases(env, fx, call) {
       }
       assert(!res.isError, res.text);
       const list = await okJson('list_archive', { archive: out });
-      const names = list.entries.map((e) => e.replace(/\/$/, '').replace(/^\.\//, ''));
+      const names = list.entries.map((e) => e.replace(/\/$/, '').replace(/^\.\//, '').normalize('NFC'));
       for (const want of ['src dir/tài liệu/ghi chú.txt', 'src dir/emoji 😀/file 🎉.txt', 'src dir/crlf.txt']) {
         assert(names.includes(want), `entry ${want} in ${JSON.stringify(names)}`);
       }
@@ -1512,13 +1512,13 @@ function defineCases(env, fx, call) {
   t('local_fetch', 'SSRF guard blocks link-local cloud metadata address', async () => {
     await err('local_fetch', { url: 'http://169.254.169.254/latest/meta-data/' }, 'ACCESS_DENIED');
   });
-  t(['sqlite_schema', 'sqlite_query'], 'read-only SQLite rejects mutating SQL or reports Node < 22.5 limitation', async () => {
+  t(['sqlite_schema', 'sqlite_query'], 'read-only SQLite rejects mutating SQL or reports Node < 22.5 limitation', async ({ limit }) => {
     const dbPath = P('sample.db');
     writeFileSync(dbPath, '');
     await err('sqlite_query', { path: dbPath, sql: 'DROP TABLE users' }, 'INVALID_ARGUMENT');
     const schemaRes = await call('sqlite_schema', { path: dbPath });
     if (schemaRes.isError && ERROR_RE.exec(schemaRes.text)?.[1] === 'UNSUPPORTED_ON_PLATFORM') {
-      return new Limitation('node:sqlite requires Node >= 22.5');
+      return limit('node:sqlite requires Node >= 22.5');
     }
     assert(!schemaRes.isError, schemaRes.text);
     const schema = JSON.parse(schemaRes.text);
@@ -1636,7 +1636,7 @@ async function httpAuthCases(url) {
 
 // ─── main ────────────────────────────────────────────────────────────
 async function runTransport(transport) {
-  const base = realpathSync(mkdtempSync(join(opt.tmp ?? tmpdir(), `mcp-matrix-${transport}-`)));
+  const base = realpathSync.native(mkdtempSync(join(opt.tmp ?? tmpdir(), `mcp-matrix-${transport}-`)));
   const fx = buildFixtures(base);
   const roots = [fx.R, fx.R2];
   const win = wslWindowsTemp();
